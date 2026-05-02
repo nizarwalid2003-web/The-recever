@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Sa7ar Answers 💖</title>
+
+<style>
+body {
+    font-family: Arial;
+    background:#111;
+    color:white;
+    text-align:center;
+}
+
+.msg {
+    background:#222;
+    margin:10px auto;
+    padding:12px;
+    width:80%;
+    border-left:4px solid #ff4d6d;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>💖 Live Yes/No Answers</h1>
+<div id="box"></div>
+
+<script>
+
+const API_URL = "https://api.jsonbin.io/v3/b/YOUR_BIN_ID";
+const API_KEY = "YOUR_KEY";
+
+let last = "";
+
+async function check(){
+
+    let res = await fetch(API_URL,{
+        headers:{
+            "X-Master-Key":API_KEY
+        }
+    });
+
+    let data = await res.json();
+    let ans = data.record.answer;
+
+    // only show YES/NO answers here
+    if(ans && ans !== last && (ans==="Yes" || ans==="No")){
+        last = ans;
+
+        let div=document.createElement("div");
+        div.className="msg";
+        div.innerText="💖 " + ans;
+
+        document.getElementById("box").prepend(div);
+
+        if(Notification.permission==="granted"){
+            new Notification("💖 Sa7ar answered",{
+                body: ans
+            });
+        }
+    }
+}
+
+setInterval(check,2000);
+
+Notification.requestPermission();
+
+</script>
+
+</body>
+</html>
